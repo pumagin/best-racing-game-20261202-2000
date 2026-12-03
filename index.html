@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comet Circuit — a 3-lap night-free top-down racer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud-top">
+    <div class="hud-box"><span class="hud-label">LAP</span><span id="hud-lap">LAP 1/3</span></div>
+    <div class="hud-box"><span class="hud-label">POS</span><span id="hud-pos">1st / 4</span></div>
+    <div class="hud-title">COMET CIRCUIT</div>
+    <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time">0:00.00</span></div>
+    <div class="hud-box"><span class="hud-label">BEST LAP</span><span id="hud-best">--:--.--</span></div>
+    <div class="hud-box speed"><span id="hud-speed">0</span><span class="hud-label">KM/H</span></div>
+  </div>
+
+  <div id="tower"></div>
+
+  <div id="boost-wrap">
+    <div id="boost-label">BOOST — drift to charge</div>
+    <div id="boost-bar"><div id="boost-fill"></div></div>
+  </div>
+
+  <div id="lights" class="hidden">
+    <div class="light"></div><div class="light"></div><div class="light"></div>
+    <div id="lights-label">READY</div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="title-screen" class="overlay">
+    <h1>COMET CIRCUIT</h1>
+    <p class="tagline">Three laps. Four cars. One comet-shaped track — and a boost meter that only fills when you slide.</p>
+    <div class="howto">
+      <div><b>THE TWIST</b><br>Drift (hold <kbd>Space</kbd>) through corners to charge boost. A full meter fires itself on the next straight. Gold pads kick you forward; purple oil spins you out.</div>
+      <div><b>DRIVE</b><br><kbd>↑</kbd>/<kbd>W</kbd> throttle &nbsp; <kbd>↓</kbd>/<kbd>S</kbd> brake &nbsp; <kbd>←</kbd><kbd>→</kbd>/<kbd>A</kbd><kbd>D</kbd> steer<br><kbd>Space</kbd> drift &nbsp; <kbd>P</kbd> pause &nbsp; <kbd>M</kbd> mute &nbsp; <kbd>R</kbd> restart</div>
+      <div><b>THE FIELD</b><br>You (gold wedge) vs VEX (teal), JUNO (purple) and PIP (red) — each with its own speed, grip and temper. They rubber-band, so the pack stays close to the flag.</div>
+    </div>
+    <button id="start-button">RACE — 3 LAPS</button>
+    <p class="fine">First across the line after 3 laps wins. Brake early for the hairpin; the S-bends reward a long drift.</p>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <h1>PAUSED</h1>
+    <p class="tagline">Take a breath. The comet isn't going anywhere.</p>
+    <button id="resume-button">RESUME (P)</button>
+  </div>
+
+  <div id="results-screen" class="overlay hidden">
+    <h1 id="results-title">FINISH</h1>
+    <table id="results-table">
+      <thead><tr><th>POS</th><th>DRIVER</th><th>TIME</th><th>BEST LAP</th></tr></thead>
+      <tbody id="results-body"></tbody>
+    </table>
+    <button id="again-button">RACE AGAIN (R)</button>
+  </div>
+
+  <div id="touch">
+    <div class="touch-left">
+      <button id="touch-left">◀</button>
+      <button id="touch-right">▶</button>
+    </div>
+    <div class="touch-right">
+      <button id="touch-drift">DRIFT</button>
+      <button id="touch-down">BRAKE</button>
+      <button id="touch-up">GAS</button>
+    </div>
+  </div>
+
+  <button id="mute-button">SOUND: ON (M)</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+<script type="module">
+  import { Game } from './src/main.js';
+  const game = new Game(document.getElementById('game'));
+  game.run();
+</script>
+</body>
+</html>

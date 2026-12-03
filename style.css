@@ -1,0 +1,252 @@
+/* Comet Circuit — interface. The canvas is the game; everything else
+   sits at the edges, off the road, in one dark strip at the top. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #10131a; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+#stage {
+  position: relative;
+  width: 1280px;
+  max-width: 100vw;
+  aspect-ratio: 16 / 9;
+}
+#game { display: block; width: 100%; height: 100%; background: #47853a; }
+.hidden { display: none !important; }
+
+#hud-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(rgba(8, 10, 16, 0.85), rgba(8, 10, 16, 0));
+  pointer-events: none;
+}
+.hud-box {
+  background: rgba(10, 12, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 86px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.15;
+}
+.hud-box .hud-label { font-size: 10px; letter-spacing: 0.14em; color: #9aa3b2; font-weight: 600; }
+.hud-box.speed { flex-direction: row; gap: 6px; align-items: baseline; min-width: 104px; justify-content: center; }
+.hud-box.speed #hud-speed { font-size: 26px; color: #ffc233; }
+.hud-title {
+  flex: 1;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  align-self: center;
+}
+
+#tower {
+  position: absolute;
+  top: 74px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.tower-row {
+  background: rgba(10, 12, 18, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 148px;
+}
+.tower-row.you { border-color: #ffc233; }
+.tower-pos { color: #9aa3b2; width: 30px; }
+.tower-gap { margin-left: auto; color: #9aa3b2; font-weight: 400; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+
+#boost-wrap {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  pointer-events: none;
+}
+#boost-label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #ffe9a8;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  margin-bottom: 4px;
+}
+#boost-bar {
+  height: 12px;
+  background: rgba(10, 12, 18, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  overflow: hidden;
+}
+#boost-fill {
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(90deg, #ff9a2e, #ffc233);
+  transition: width 0.12s linear;
+}
+#boost-fill.full { background: linear-gradient(90deg, #ffd34d, #fff3b0); box-shadow: 0 0 12px #ffc233; }
+
+#lights {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: rgba(10, 12, 18, 0.85);
+  padding: 18px 26px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+#lights .light {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #3a1114;
+  border: 3px solid #222;
+}
+#lights .light.lit { background: #ff2e2e; box-shadow: 0 0 22px #ff2e2e; }
+#lights .light.go { background: #37d67a; box-shadow: 0 0 22px #37d67a; }
+#lights-label { font-size: 30px; font-weight: 800; letter-spacing: 0.1em; margin-left: 8px; }
+
+#banner {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffc233;
+  text-shadow: 0 3px 0 #7a5200, 0 6px 18px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.82);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+.overlay h1 {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #ffc233;
+  text-shadow: 0 3px 0 #7a5200;
+}
+.overlay .tagline { font-size: 17px; color: #dfe4ec; max-width: 640px; }
+.howto {
+  display: flex;
+  gap: 14px;
+  max-width: 980px;
+}
+.howto > div {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  color: #dfe4ec;
+}
+.howto b { color: #ffc233; letter-spacing: 0.08em; }
+kbd {
+  background: #232833;
+  border: 1px solid #4a5261;
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12px;
+}
+.overlay button, #mute-button {
+  cursor: pointer;
+  background: #ffc233;
+  color: #1a1200;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 34px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.overlay button:hover { background: #ffd34d; }
+.overlay .fine { font-size: 13px; color: #9aa3b2; }
+#results-table { border-collapse: collapse; font-size: 17px; }
+#results-table th, #results-table td { padding: 8px 22px; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+#results-table th { color: #9aa3b2; font-size: 12px; letter-spacing: 0.12em; }
+#results-table tr.you td { color: #ffc233; font-weight: 700; }
+#results-table .proj { color: #9aa3b2; font-size: 12px; }
+
+#mute-button {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 8px 14px;
+  font-size: 12px;
+  background: rgba(10, 12, 18, 0.8);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#touch { display: none; }
+@media (pointer: coarse) {
+  #touch {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    bottom: 52px;
+    left: 0; right: 0;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  #touch button {
+    pointer-events: auto;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    background: rgba(10, 12, 18, 0.55);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 4px;
+    touch-action: none;
+  }
+  #touch .touch-right button { width: 76px; }
+}
